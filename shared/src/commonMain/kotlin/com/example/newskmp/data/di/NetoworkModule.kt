@@ -1,0 +1,45 @@
+package com.example.newskmp.data.di
+
+import io.ktor.client.HttpClient
+import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.serialization.kotlinx.json.json
+import kotlinx.serialization.json.Json
+import io.ktor.client.plugins.HttpTimeout
+import io.ktor.client.plugins.logging.LogLevel
+import io.ktor.client.plugins.logging.Logger
+import io.ktor.client.plugins.logging.Logging
+import org.koin.dsl.module
+import org.koin.dsl.onClose
+
+val networkModule = module {
+    single<HttpClient> {
+        HttpClient {
+            expectSuccess = true
+
+            install(plugin = ContentNegotiation){
+                json(
+                    Json {
+                        ignoreUnknownKeys = true
+                    }
+                )
+            }
+
+            install(Logging) {
+
+                logger = object : Logger {
+                    override fun log(message: String) {
+                        println("KTOR_DEBUG: $message")
+                    }
+                }
+
+                level = LogLevel.ALL
+            }
+
+             install(HttpTimeout){
+                 requestTimeoutMillis = 30_000
+                 connectTimeoutMillis = 15_000
+                 socketTimeoutMillis = 30_000
+             }
+        }
+    } onClose { it?.close() }
+}
