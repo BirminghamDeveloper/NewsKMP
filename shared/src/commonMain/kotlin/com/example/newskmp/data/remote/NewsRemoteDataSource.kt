@@ -1,0 +1,43 @@
+package com.example.newskmp.data.remote
+
+import com.example.newskmp.data.remote.entity.ArticleDto
+import com.example.newskmp.data.remote.entity.ArticlesResponseDto
+import com.example.newskmp.data.remote.entity.NewsSourceDto
+import com.example.newskmp.data.remote.entity.NewsSourcesResponseDto
+import io.ktor.client.HttpClient
+import io.ktor.client.call.body
+import io.ktor.client.request.get
+import io.ktor.client.request.parameter
+
+class NewsRemoteDataSource(
+    private val client: HttpClient
+) {
+    suspend fun getNewsSources(): List<NewsSourceDto> {
+        // Convert the complete JSON response into our response DTO
+        val response = client.get("top-headlines/sources") {}
+            .body<NewsSourcesResponseDto>()
+        // Return only the list of publishers
+        return response.sources
+    }
+
+    suspend fun getTopHeadlines(
+        country: String = "us"
+    ): List<ArticleDto> {
+        val response = client.get("top-headlines") {
+            // Filter headlines by country
+            parameter("country", country)
+        }
+            .body<ArticlesResponseDto>()
+        return response.articles
+    }
+
+    suspend fun searchArticles(
+        query: String
+    ): List<ArticleDto>{
+        val response = client.get("everything"){
+            // Pass the user's search term to the API
+            parameter("q", query)
+        }.body<ArticlesResponseDto>()
+        return response.articles
+    }
+}

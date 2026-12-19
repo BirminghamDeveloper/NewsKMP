@@ -5,9 +5,11 @@ import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 import io.ktor.client.plugins.HttpTimeout
+import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
+import io.ktor.client.request.header
 import org.koin.dsl.module
 import org.koin.dsl.onClose
 
@@ -15,6 +17,14 @@ val networkModule = module {
     single<HttpClient> {
         HttpClient {
             expectSuccess = true
+
+            defaultRequest {
+                // Base URL
+                url("https://newsapi.org/v2/")
+
+                // Authentication
+                header("X-Api-Key", NEWS_API_KEY)
+            }
 
             install(plugin = ContentNegotiation){
                 json(
@@ -32,7 +42,13 @@ val networkModule = module {
                     }
                 }
 
+                // Use during development
                 level = LogLevel.ALL
+
+                // Prevent the API key from appearing in header logs
+                sanitizeHeader { header ->
+                    header.equals("X-Api-Key", ignoreCase = true)
+                }
             }
 
              install(HttpTimeout){
