@@ -1,10 +1,12 @@
+import FirebaseCore
+import Shared
 import SwiftUI
 
 @main
 struct iOSApp: App {
-
-/ Initialise Koin when the iOS application starts
     init() {
+        // Configure Firebase before Koin creates any Firebase-dependent services.
+        FirebaseApp.configure()
         KoinInitKt.initKoin()
     }
 

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "134110362822",
+    "project_id": "newskmp-8e252",
+    "storage_bucket": "newskmp-8e252.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:134110362822:android:fb8e7690b14f4cc5a76bc7",
+        "android_client_info": {
+          "package_name": "com.example.newskmp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyClGM1PTrpIpjns-UT0z96GhIDw42rKZKE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
