@@ -1,4 +1,6 @@
+import com.codingfeline.buildkonfig.compiler.FieldSpec.Type.STRING
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -6,6 +8,7 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlinSerialization)
+    alias(libs.plugins.buildkonfig)
 }
 
 kotlin {
@@ -60,6 +63,9 @@ kotlin {
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
 
+            api(libs.androidx.datastore.core)
+            api(libs.androidx.datastore.preferences.core)
+
             implementation(libs.ktor.client.core)
             implementation(libs.ktor.client.logging)
             implementation(libs.ktor.client.content.negotiation)
@@ -88,6 +94,29 @@ kotlin {
         getByName("androidDeviceTest").dependencies {
             implementation(libs.androidx.testRunner)
         }
+    }
+}
+
+val localProperties = Properties().apply {
+    val localFile = rootProject.file("local.properties")
+    if (localFile.exists()) {
+        localFile.inputStream().use { load(it) }
+    }
+}
+
+fun newsProperty(name: String): String =
+    (System.getenv(name) ?: localProperties.getProperty(name)).orEmpty()
+        .trim()
+        .removeSurrounding("\"")
+
+val newsApiKey = newsProperty("NEWS_API_KEY")
+val newsBaseUrl = newsProperty("NEWS_BASE_URL")
+
+buildkonfig {
+    packageName = "com.example.newskmp.shared"
+    defaultConfigs {
+        buildConfigField(STRING, "NEWS_API_KEY", newsApiKey)
+        buildConfigField(STRING, "NEWS_BASE_URL", newsBaseUrl)
     }
 }
 

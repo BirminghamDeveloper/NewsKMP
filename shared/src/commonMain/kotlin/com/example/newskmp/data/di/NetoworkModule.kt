@@ -1,5 +1,6 @@
 package com.example.newskmp.data.di
 
+import com.example.newskmp.shared.BuildKonfig
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.serialization.kotlinx.json.json
@@ -20,10 +21,10 @@ val networkModule = module {
 
             defaultRequest {
                 // Base URL
-                url("https://newsapi.org/v2/")
+                url(BuildKonfig.NEWS_BASE_URL)
 
                 // Authentication
-                header("X-Api-Key", NEWS_API_KEY)
+                header("X-Api-Key", BuildKonfig.NEWS_API_KEY)
             }
 
             install(plugin = ContentNegotiation){

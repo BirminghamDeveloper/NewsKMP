@@ -13,6 +13,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.newskmp.domain.entity.Article
 import kotlinx.coroutines.launch
@@ -171,6 +172,41 @@ private fun FeedNotice(message: String, action: String, onAction: () -> Unit) {
         Column(Modifier.fillMaxWidth().padding(16.dp)) {
             Text(message, style = MaterialTheme.typography.bodyLarge)
             TextButton(onClick = onAction) { Text(action) }
+        }
+    }
+}
+
+@Preview(name = "NewsTrend Home", showBackground = true)
+@Composable
+private fun HomeScreenPreview() {
+    val leadStory = Article(
+        sourceId = "city-journal",
+        sourceName = "City Journal",
+        author = null,
+        title = "A new chapter for the city library",
+        description = "The renovated reading room opens its doors this weekend.",
+        url = "https://example.com/library",
+        imageUrl = null,
+        publishedAt = "2026-12-21",
+        content = null
+    )
+
+    // A second article makes the “More headlines” section visible.
+    val secondStory = leadStory.copy(
+        sourceId = "rail-review",
+        sourceName = "Rail Review",
+        title = "Night trains return this spring",
+        url = "https://example.com/night-trains",
+        description = null
+    )
+
+    MaterialTheme {
+        Surface {
+            HomeContent(
+                state = HomeUIState(article = listOf(leadStory, secondStory)),
+                onReload = {},
+                onOpenArticle = {}
+            )
         }
     }
 }
