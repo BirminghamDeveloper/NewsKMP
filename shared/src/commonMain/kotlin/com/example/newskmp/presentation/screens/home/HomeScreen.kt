@@ -75,7 +75,7 @@ fun HomeScreen(
 }
 
 // HomeContent draws the feed. Its caller supplies both the data and the actions.
-// In the running app the caller is HomeScreen. In Preview it is HomeScreenPreview.
+// In the running app the caller is HomeScreen. In Preview, it is HomeScreenPreview.
 @Composable
 fun HomeContent(
     state: HomeUIState,

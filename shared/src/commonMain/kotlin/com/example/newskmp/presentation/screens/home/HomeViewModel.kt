@@ -64,7 +64,6 @@ class HomeViewModel(
                 current.copy(isLoading = true, errorMessage = null)
             }
 
-
             viewModelScope.launch(Dispatchers.IO) {
                 try {
                     val loadedArticles = repo.getTopHeadLines(
@@ -74,7 +73,7 @@ class HomeViewModel(
                     )
 
                     // Only advance after the repository returns successfully.
-                    nextPage = requestedPage + 1
+                    nextPage = requestedPage + 1 // it should be page 1 everytime fetching the page from api?
                     failedPage = null
                     _uiState.update { current ->
                         val articlesToShow = if (requestedPage == 1) {

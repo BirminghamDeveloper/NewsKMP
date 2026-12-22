@@ -29,7 +29,8 @@ class NewsRemoteDataSource(
             // Filter headlines by country
             parameter("country", country)
             parameter("page", page)
-            parameter("pageSize", pageSize)
+            parameter("pageSize", pageSize
+            )
 
         }
             .body<ArticlesResponseDto>()
