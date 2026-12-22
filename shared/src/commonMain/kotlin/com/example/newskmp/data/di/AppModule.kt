@@ -4,6 +4,7 @@ import com.example.newskmp.data.remote.NewsRemoteDataSource
 import com.example.newskmp.data.remote.NewsRepositoryImpl
 import com.example.newskmp.domain.NewsRepository
 import com.example.newskmp.presentation.screens.home.HomeViewModel
+import com.example.newskmp.presentation.screens.login.AuthViewModel
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
@@ -17,6 +18,8 @@ val appModule = module {
 
     // Repository
     single<NewsRepository> { NewsRepositoryImpl(get()) }
+
+    viewModel { AuthViewModel() }
 
     // HomeViewModel
     viewModel { HomeViewModel(get()) }

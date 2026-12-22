@@ -17,8 +17,12 @@ class NewsRepositoryImpl(
         return result
     }
 
-    override suspend fun getTopHeadLines(country: String): List<Article> {
-        val source = remote.getTopHeadlines(country)
+    override suspend fun getTopHeadLines(
+        country: String,
+        page: Int,
+        pageSize: Int
+    ): List<Article> {
+        val source = remote.getTopHeadlines(country, page, pageSize)
         val result = source.map { source ->
             source.toDomain()
         }

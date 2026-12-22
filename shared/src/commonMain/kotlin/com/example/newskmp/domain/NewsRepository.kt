@@ -7,7 +7,9 @@ interface NewsRepository {
     suspend fun getNews(): List<NewsSource>
 
     suspend fun getTopHeadLines(
-        country: String = "us"
+        country: String = "us",
+        page: Int = 1,
+        pageSize: Int = 20
     ): List<Article>
 
     suspend fun searchArticles(

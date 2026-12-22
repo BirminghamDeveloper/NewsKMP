@@ -21,11 +21,16 @@ class NewsRemoteDataSource(
     }
 
     suspend fun getTopHeadlines(
-        country: String = "us"
+        country: String = "us",
+        page: Int = 1,
+        pageSize: Int = 20
     ): List<ArticleDto> {
         val response = client.get("top-headlines") {
             // Filter headlines by country
             parameter("country", country)
+            parameter("page", page)
+            parameter("pageSize", pageSize)
+
         }
             .body<ArticlesResponseDto>()
         return response.articles

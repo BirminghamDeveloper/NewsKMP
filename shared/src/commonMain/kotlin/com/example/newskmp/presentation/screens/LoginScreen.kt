@@ -36,9 +36,10 @@ private val Brick = Color(0xFF963620)
 
 @Composable
 fun LoginScreen(
-    onSignIn: (email: String, password: String) -> Unit,
-    onCreateAccount: () -> Unit,
+    onSubmit: (email: String, password: String) -> Unit,
+    onSwitchMode: () -> Unit,
     modifier: Modifier = Modifier,
+    registering: Boolean = false,
     isSubmitting: Boolean = false,
     errorMessage: String? = null
 ) {
@@ -49,13 +50,13 @@ fun LoginScreen(
     var showPassword by remember { mutableStateOf(false) }
 
     val focusManager = LocalFocusManager.current
-    val canSignIn = email.isNotBlank() && password.isNotEmpty() && !isSubmitting
+    val canSubmit = email.isNotBlank() && password.isNotEmpty() && !isSubmitting
 
     // The button and the keyboard's Done action submit the same form.
     val submit: () -> Unit = {
-        if (canSignIn) {
+        if (canSubmit) {
             focusManager.clearFocus()
-            onSignIn(email.trim(), password)
+            onSubmit(email.trim(), password)
         }
     }
 
@@ -122,7 +123,7 @@ fun LoginScreen(
                         .padding(horizontal = 22.dp, vertical = 28.dp)
                 ) {
                     Text(
-                        text = "Welcome back",
+                        text = if (registering) "Create an account" else "Welcome back",
                         fontFamily = FontFamily.Serif,
                         fontWeight = FontWeight.Bold,
                         fontSize = 40.sp,
@@ -130,7 +131,7 @@ fun LoginScreen(
                     )
 
                     Text(
-                        text = "Sign in to read your edition.",
+                        text = if (registering) "Use your email and a password of at least 6 characters." else "Sign in to read your edition.",
                         style = MaterialTheme.typography.bodyLarge
                     )
 
@@ -220,7 +221,7 @@ fun LoginScreen(
 
                     Button(
                         onClick = submit,
-                        enabled = canSignIn,
+                        enabled = canSubmit,
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 50.dp),
@@ -232,16 +233,24 @@ fun LoginScreen(
                             disabledContentColor = Color.White
                         )
                     ) {
-                        Text(if (isSubmitting) "Signing in…" else "Sign in")
+                        Text(
+                            when {
+                                registering && isSubmitting -> "Creating account…"
+                                registering -> "Create account"
+                                isSubmitting -> "Signing in…"
+                                else -> "Sign in"
+                            }
+                        )
                     }
 
                     TextButton(
-                        onClick = onCreateAccount,
+                        onClick = onSwitchMode,
                         enabled = !isSubmitting,
                         modifier = Modifier.align(Alignment.CenterHorizontally)
                     ) {
                         Text(
-                            text = "New to NewsTrend? Create an account",
+                            text = if (registering) "Already have an account? Sign in"
+                            else "New to NewsTrend? Create an account",
                             color = Brick
                         )
                     }
