@@ -73,7 +73,7 @@ class HomeViewModel(
                     )
 
                     // Only advance after the repository returns successfully.
-                    nextPage = requestedPage + 1 // it should be page 1 everytime fetching the page from api?
+                    nextPage = requestedPage + 1
                     failedPage = null
                     _uiState.update { current ->
                         val articlesToShow = if (requestedPage == 1) {
@@ -93,8 +93,6 @@ class HomeViewModel(
                     _uiState.update { it.copy(isLoading = false) }
                     throw cancelled
                 } catch (error: Exception) {
-                    failedPage = requestedPage
-
                     // copy() preserves the articles already on screen.
                     _uiState.update { current ->
                         current.copy(
@@ -102,6 +100,7 @@ class HomeViewModel(
                             errorMessage = "Couldn’t load headlines. Please try again."
                         )
                     }
+                    println("Error: $error")
                 }
             }
         }

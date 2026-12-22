@@ -1,6 +1,7 @@
 package com.example.newskmp
 
 import android.app.Application
+import com.example.newskmp.data.local.SettingsDataStoreFactory
 import com.example.newskmp.data.di.initKoin
 
 class NewsApplication : Application(){
@@ -8,6 +9,6 @@ class NewsApplication : Application(){
         super.onCreate()
 
         // Initialise Koin when the application starts
-        initKoin()
+        initKoin(SettingsDataStoreFactory(this))
     }
 }

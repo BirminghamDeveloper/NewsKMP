@@ -1,5 +1,10 @@
 package com.example.newskmp.presentation.screens.home
 
+import com.example.newskmp.presentation.settings.AppText
+import com.example.newskmp.presentation.settings.LocalAppLanguage
+import newskmp.shared.generated.resources.Res
+import newskmp.shared.generated.resources.settings_gear
+import org.jetbrains.compose.resources.painterResource
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -24,6 +29,7 @@ import org.koin.compose.viewmodel.koinViewModel
 // It obtains the ViewModel, observes its state and handles platform actions.
 @Composable
 fun HomeScreen(
+    onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = koinViewModel()
 ) {
@@ -32,6 +38,7 @@ fun HomeScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     // Opens a web link using the current platform's URI handler.
+    val language = LocalAppLanguage.current
     val uriHandler = LocalUriHandler.current
 
     // Keep the same snackbar state across recompositions.
@@ -45,6 +52,7 @@ fun HomeScreen(
     ) { insets ->
         HomeContent(
             state = state,
+            onOpenSettings = onOpenSettings,
 
             // Refresh explicitly asks for the first page of the US edition.
             onReload = { viewModel.loadHeadlines("us") },
@@ -60,7 +68,7 @@ fun HomeScreen(
                     uriHandler.openUri(url)
                 } catch (_: IllegalArgumentException) {
                     scope.launch {
-                        snackbar.showSnackbar("Unable to open this article.")
+                        snackbar.showSnackbar(AppText.OpenError.inLanguage(language))
                     }
                 }
             },
@@ -83,9 +91,11 @@ fun HomeContent(
     onOpenArticle: (String) -> Unit,
     onLoadMore: () -> Unit,
     onRetry: () -> Unit,
+    onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     // Your property is named "article", but its type is List<Article>.
+    val language = LocalAppLanguage.current
     val stories = state.article
 
     // The first article gets the large lead card.
@@ -122,10 +132,14 @@ fun HomeContent(
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "US edition",
+                            text = AppText.Edition.inLanguage(language),
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.primary
                         )
+                    }
+
+                    IconButton(onClick = onOpenSettings) {
+                        Icon(painterResource(Res.drawable.settings_gear), AppText.Settings.inLanguage(language))
                     }
 
                     // A populated feed offers Refresh. If there's an error,
@@ -135,7 +149,7 @@ fun HomeContent(
                             onClick = onReload,
                             enabled = !state.isLoading
                         ) {
-                            Text("Refresh")
+                            Text(AppText.Refresh.inLanguage(language))
                         }
                     }
                 }
@@ -155,7 +169,7 @@ fun HomeContent(
 
                     if (lead == null) {
                         Spacer(Modifier.height(12.dp))
-                        Text("Loading headlines…")
+                        Text(AppText.Loading.inLanguage(language))
                     }
                 }
             }
@@ -164,14 +178,14 @@ fun HomeContent(
             if (message != null) {
                 item {
                     // The ViewModel remembers which page failed.
-                    FeedNotice(message, "Try again", onRetry)
+                    FeedNotice(AppText.translateMessage(message, language), AppText.Retry.inLanguage(language), onRetry)
                 }
             } else if (lead == null && !state.isLoading) {
                 item {
                     // No articles, no request in progress and no error.
                     FeedNotice(
-                        "No headlines in the US edition yet.",
-                        "Refresh",
+                        AppText.Empty.inLanguage(language),
+                        AppText.Refresh.inLanguage(language),
                         onReload
                     )
                 }
@@ -186,7 +200,7 @@ fun HomeContent(
                 if (stories.size > 1) {
                     item {
                         Text(
-                            text = "More headlines",
+                            text = AppText.MoreHeadlines.inLanguage(language),
                             // Identify this text as a heading for accessibility.
                             modifier = Modifier.semantics { heading() },
                             style = MaterialTheme.typography.titleLarge
@@ -218,7 +232,7 @@ fun HomeContent(
                         enabled = !state.isLoading,
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("Load more")
+                        Text(AppText.LoadMore.inLanguage(language))
                     }
                 }
             }
@@ -235,6 +249,7 @@ private fun Story(
     featured: Boolean,
     onOpenArticle: (String) -> Unit
 ) {
+    val language = LocalAppLanguage.current
     val colors = MaterialTheme.colorScheme
     val url = article.url.trim()
 
@@ -245,7 +260,7 @@ private fun Story(
     val openModifier = if (canOpen) {
         Modifier.clickable(
             role = Role.Button,
-            onClickLabel = "Open original article"
+            onClickLabel = AppText.OpenArticle.inLanguage(language)
         ) {
             onOpenArticle(url)
         }
@@ -266,14 +281,14 @@ private fun Story(
         ) {
             if (featured) {
                 Text(
-                    text = "Lead story",
+                    text = AppText.Lead.inLanguage(language),
                     style = MaterialTheme.typography.labelLarge,
                     color = colors.inversePrimary
                 )
             }
 
             Text(
-                text = article.title.ifBlank { "Untitled article" },
+                text = article.title.ifBlank { AppText.Untitled.inLanguage(language) },
                 style = if (featured) {
                     MaterialTheme.typography.headlineMedium
                 } else {
@@ -358,6 +373,7 @@ private fun HomeScreenPreview() {
                     canLoadMore = true // Show the footer in this preview.
                 ),
                 // Empty callbacks are enough for a visual preview.
+                onOpenSettings = {},
                 onReload = {},
                 onOpenArticle = {},
                 onLoadMore = {},

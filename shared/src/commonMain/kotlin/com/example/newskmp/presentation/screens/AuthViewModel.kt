@@ -3,17 +3,14 @@ package com.example.newskmp.presentation.screens.login
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.newskmp.data.remote.entity.AuthState
-import dev.gitlive.firebase.Firebase
-import dev.gitlive.firebase.auth.auth
+import com.example.newskmp.domain.AuthRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-
-class AuthViewModel : ViewModel() {
-    private val auth = Firebase.auth
-    private val state = MutableStateFlow(AuthState(signedIn = auth.currentUser != null))
+class AuthViewModel(private val authRepository: AuthRepository) : ViewModel() {
+    private val state = MutableStateFlow(AuthState(signedIn = authRepository.isSignedIn()))
     val uiState = state.asStateFlow()
 
     fun switchMode() {
@@ -34,9 +31,9 @@ class AuthViewModel : ViewModel() {
         viewModelScope.launch {
             try {
                 if (current.registering) {
-                    auth.createUserWithEmailAndPassword(email, password)
+                    authRepository.createAccount(email, password)
                 } else {
-                    auth.signInWithEmailAndPassword(email, password)
+                    authRepository.signIn(email, password)
                 }
                 state.value = AuthState(signedIn = true)
             } catch (cancelled: CancellationException) {

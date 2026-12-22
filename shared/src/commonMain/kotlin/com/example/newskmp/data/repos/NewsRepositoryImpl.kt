@@ -1,5 +1,6 @@
-package com.example.newskmp.data.remote
+package com.example.newskmp.data.repos
 
+import com.example.newskmp.data.remote.NewsRemoteDataSource
 import com.example.newskmp.data.remote.mapper.toDomain
 import com.example.newskmp.domain.NewsRepository
 import com.example.newskmp.domain.entity.Article

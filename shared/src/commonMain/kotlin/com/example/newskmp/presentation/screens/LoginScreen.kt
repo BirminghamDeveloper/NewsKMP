@@ -1,5 +1,7 @@
 package com.example.newskmp.presentation.screens.login
 
+import com.example.newskmp.presentation.settings.AppText
+import com.example.newskmp.presentation.settings.LocalAppLanguage
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -14,7 +16,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontFamily
@@ -30,9 +31,6 @@ import newskmp.shared.generated.resources.newsprint
 import newskmp.shared.generated.resources.password_eye
 import org.jetbrains.compose.resources.painterResource
 
-private val Paper = Color(0xFFFFF8EF)
-private val Ink = Color(0xFF25211F)
-private val Brick = Color(0xFF963620)
 
 @Composable
 fun LoginScreen(
@@ -43,6 +41,7 @@ fun LoginScreen(
     isSubmitting: Boolean = false,
     errorMessage: String? = null
 ) {
+    val language = LocalAppLanguage.current
     var email by rememberSaveable { mutableStateOf("") }
 
     // Keep the password in memory while this screen is open.
@@ -62,8 +61,8 @@ fun LoginScreen(
 
     Surface(
         modifier = modifier.fillMaxSize(),
-        color = Paper,
-        contentColor = Ink
+        color = MaterialTheme.colorScheme.surface,
+        contentColor = MaterialTheme.colorScheme.onSurface
     ) {
         Box(
             modifier = Modifier
@@ -90,7 +89,7 @@ fun LoginScreen(
                     Box(
                         modifier = Modifier
                             .size(12.dp)
-                            .background(Brick)
+                            .background(MaterialTheme.colorScheme.primary)
                     )
                     Spacer(Modifier.width(9.dp))
                     Text(
@@ -103,7 +102,7 @@ fun LoginScreen(
 
                 HorizontalDivider(
                     modifier = Modifier.padding(horizontal = 22.dp),
-                    color = Ink
+                    color = MaterialTheme.colorScheme.onSurface
                 )
 
                 Spacer(Modifier.height(14.dp))
@@ -123,7 +122,7 @@ fun LoginScreen(
                         .padding(horizontal = 22.dp, vertical = 28.dp)
                 ) {
                     Text(
-                        text = if (registering) "Create an account" else "Welcome back",
+                        text = if (registering) AppText.RegisterTitle.inLanguage(language) else AppText.Welcome.inLanguage(language),
                         fontFamily = FontFamily.Serif,
                         fontWeight = FontWeight.Bold,
                         fontSize = 40.sp,
@@ -131,28 +130,28 @@ fun LoginScreen(
                     )
 
                     Text(
-                        text = if (registering) "Use your email and a password of at least 6 characters." else "Sign in to read your edition.",
+                        text = if (registering) AppText.RegisterHint.inLanguage(language) else AppText.LoginHint.inLanguage(language),
                         style = MaterialTheme.typography.bodyLarge
                     )
 
                     Spacer(Modifier.height(24.dp))
 
                     val fieldColors = OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = Ink,
-                        unfocusedTextColor = Ink,
-                        focusedLabelColor = Brick,
-                        unfocusedLabelColor = Ink,
-                        focusedBorderColor = Brick,
-                        unfocusedBorderColor = Ink,
-                        focusedPlaceholderColor = Color.DarkGray,
-                        cursorColor = Brick
+                        focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                        unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                        focusedLabelColor = MaterialTheme.colorScheme.primary,
+                        unfocusedLabelColor = MaterialTheme.colorScheme.onSurface,
+                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.onSurface,
+                        focusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        cursorColor = MaterialTheme.colorScheme.primary
                     )
 
                     OutlinedTextField(
                         value = email,
                         onValueChange = { email = it },
                         modifier = Modifier.fillMaxWidth(),
-                        label = { Text("Email address") },
+                        label = { Text(AppText.Email.inLanguage(language)) },
                         placeholder = { Text("name@example.com") },
                         singleLine = true,
                         enabled = !isSubmitting,
@@ -174,7 +173,7 @@ fun LoginScreen(
                         value = password,
                         onValueChange = { password = it },
                         modifier = Modifier.fillMaxWidth(),
-                        label = { Text("Password") },
+                        label = { Text(AppText.Password.inLanguage(language)) },
                         singleLine = true,
                         enabled = !isSubmitting,
                         colors = fieldColors,
@@ -191,11 +190,11 @@ fun LoginScreen(
                                 Icon(
                                     painter = painterResource(Res.drawable.password_eye),
                                     contentDescription = if (showPassword) {
-                                        "Hide password"
+                                        AppText.HidePassword.inLanguage(language)
                                     } else {
-                                        "Show password"
+                                        AppText.ShowPassword.inLanguage(language)
                                     },
-                                    tint = Ink
+                                    tint = MaterialTheme.colorScheme.onSurface
                                 )
                             }
                         },
@@ -211,8 +210,8 @@ fun LoginScreen(
                     if (!errorMessage.isNullOrBlank()) {
                         Spacer(Modifier.height(8.dp))
                         Text(
-                            text = errorMessage,
-                            color = Brick,
+                            text = AppText.translateMessage(errorMessage, language),
+                            color = MaterialTheme.colorScheme.primary,
                             style = MaterialTheme.typography.bodyMedium
                         )
                     }
@@ -227,18 +226,18 @@ fun LoginScreen(
                             .heightIn(min = 50.dp),
                         shape = RoundedCornerShape(5.dp),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = Brick,
-                            contentColor = Color.White,
-                            disabledContainerColor = Brick.copy(alpha = 0.55f),
-                            disabledContentColor = Color.White
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary,
+                            disabledContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.55f),
+                            disabledContentColor = MaterialTheme.colorScheme.onPrimary
                         )
                     ) {
                         Text(
                             when {
-                                registering && isSubmitting -> "Creating account…"
-                                registering -> "Create account"
-                                isSubmitting -> "Signing in…"
-                                else -> "Sign in"
+                                registering && isSubmitting -> AppText.Creating.inLanguage(language)
+                                registering -> AppText.Create.inLanguage(language)
+                                isSubmitting -> AppText.SigningIn.inLanguage(language)
+                                else -> AppText.SignIn.inLanguage(language)
                             }
                         )
                     }
@@ -249,9 +248,9 @@ fun LoginScreen(
                         modifier = Modifier.align(Alignment.CenterHorizontally)
                     ) {
                         Text(
-                            text = if (registering) "Already have an account? Sign in"
-                            else "New to NewsTrend? Create an account",
-                            color = Brick
+                            text = if (registering) AppText.SwitchLogin.inLanguage(language)
+                            else AppText.SwitchRegister.inLanguage(language),
+                            color = MaterialTheme.colorScheme.primary
                         )
                     }
                 }
