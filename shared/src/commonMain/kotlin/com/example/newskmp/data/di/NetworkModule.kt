@@ -14,6 +14,7 @@ import io.ktor.client.request.header
 import org.koin.dsl.module
 import org.koin.dsl.onClose
 
+// Create a Koin module containing network dependencies
 val networkModule = module {
     single<HttpClient> {
         HttpClient {
