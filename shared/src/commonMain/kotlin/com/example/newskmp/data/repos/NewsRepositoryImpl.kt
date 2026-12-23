@@ -9,7 +9,7 @@ import com.example.newskmp.domain.entity.NewsSource
 class NewsRepositoryImpl(
     private val remote: NewsRemoteDataSource
 ) : NewsRepository {
-    override suspend fun getNews(): List<NewsSource> {
+    override suspend fun getNewsSources(): List<NewsSource> {
         val source = remote.getNewsSources()
 
         val result = source.map { dto ->
