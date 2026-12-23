@@ -14,15 +14,18 @@ import com.example.newskmp.data.local.SettingsLocalDataSource
 import com.example.newskmp.data.repos.SettingsRepositoryImpl
 import com.example.newskmp.domain.SettingsRepository
 import com.example.newskmp.presentation.screens.settings.SettingsViewModel
+import io.ktor.client.HttpClient
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
 val appModule = module {
     includes(networkModule)
 
-    // Remote data source
+    // Remote data source different style
     single {
-        NewsRemoteDataSource(get())
+        NewsRemoteDataSource(
+            client = get<HttpClient>()
+        )
     }
 
     // Repository

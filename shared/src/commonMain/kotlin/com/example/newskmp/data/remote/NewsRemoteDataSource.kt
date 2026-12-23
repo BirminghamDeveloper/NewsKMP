@@ -15,6 +15,7 @@ class NewsRemoteDataSource(
     suspend fun getNewsSources(): List<NewsSourceDto> {
         // Convert the complete JSON response into our response DTO
         val response = client.get("top-headlines/sources") {}
+            // The serialisation library constructs the DTO objects using the received values
             .body<NewsSourcesResponseDto>()
         // Return only the list of publishers
         return response.sources

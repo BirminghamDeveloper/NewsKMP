@@ -49,7 +49,10 @@ val networkModule = module {
 
                 // Prevent the API key from appearing in header logs
                 sanitizeHeader { header ->
-                    header.equals("X-Api-Key", ignoreCase = true)
+                    header.equals(
+                        "X-Api-Key",
+                        ignoreCase = true
+                    )
                 }
             }
 
@@ -60,4 +63,10 @@ val networkModule = module {
              }
         }
     } onClose { it?.close() }
+    /*
+    // Alternative
+     onClose { client ->
+    client?.close()
+}
+    */
 }
