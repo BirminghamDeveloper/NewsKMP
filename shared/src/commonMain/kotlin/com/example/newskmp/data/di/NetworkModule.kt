@@ -44,8 +44,7 @@ val networkModule = module {
                     }
                 }
 
-                // Use during development
-                level = LogLevel.ALL
+                level = LogLevel.INFO
 
                 // Prevent the API key from appearing in header logs
                 sanitizeHeader { header ->

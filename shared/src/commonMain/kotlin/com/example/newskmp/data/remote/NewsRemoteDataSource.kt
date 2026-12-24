@@ -27,7 +27,7 @@ class NewsRemoteDataSource(
         pageSize: Int = 20
     ): List<ArticleDto> {
         val response = client.get("top-headlines") {
-            // Filter headlines by country
+            // Filter headlines by country, page, and pageSize Content
             parameter("country", country)
             parameter("page", page)
             parameter("pageSize", pageSize
